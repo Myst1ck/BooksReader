@@ -11,6 +11,119 @@
 
 .segment-result-page__actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: v.$space-md;
+}
+
+.segment-result-page__actions-primary {
+  display: flex;
   gap: v.$space-sm;
+  align-items: center;
+}
+
+.segment-result-page__actions-primary button:first-of-type {
+  flex: 1;
+  padding: v.$space-md v.$space-xl;
+  font-size: 1.125rem;
+  font-weight: 600;
+  background-color: v.$color-border-input;
+  color: #fff;
+  border: none;
+  border-radius: v.$radius-md;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: #777;
+  }
+}
+
+.segment-result-page__actions-primary button:last-of-type {
+  padding: v.$space-md v.$space-xl;
+  font-size: 1.125rem;
+  font-weight: 600;
+  background-color: transparent;
+  color: v.$color-text-muted;
+  border: 1px solid v.$color-border-input;
+  border-radius: v.$radius-md;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #fff;
+  }
+}
+
+.segment-result-page__actions-export {
+  display: flex;
+  gap: v.$space-sm;
+  flex-wrap: wrap;
+}
+
+.segment-result-page__actions-export button {
+  padding: v.$space-md v.$space-xl;
+  font-size: 1.125rem;
+  font-weight: 600;
+  background-color: transparent;
+  color: v.$color-text-muted;
+  border: 1px solid v.$color-border-input;
+  border-radius: v.$radius-md;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #fff;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.segment-result-page__actions-footer {
+  display: flex;
+  gap: v.$space-sm;
+  flex-wrap: wrap;
+}
+
+.segment-result-page__actions-footer button:first-of-type {
+  padding: v.$space-md v.$space-xl;
+  font-size: 1.125rem;
+  font-weight: 600;
+  background-color: v.$color-border-input;
+  color: #fff;
+  border: none;
+  border-radius: v.$radius-md;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: #777;
+  }
+}
+
+.segment-result-page__actions-footer button:last-of-type {
+  padding: v.$space-sm v.$space-lg;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: transparent;
+  color: v.$color-text-muted;
+  border: 1px solid v.$color-border-input;
+  border-radius: v.$radius-md;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #fff;
+  }
 }

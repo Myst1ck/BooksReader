@@ -1,19 +1,15 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useMemo,
-  type ReactNode,
-} from "react";
+import { createContext, useCallback, useMemo, type ReactNode } from "react";
 
-import { useAnswerSubmission } from "@/features/session-quiz/useAnswerSubmission";
-import { useQuestionGeneration } from "@/features/session-quiz/useQuestionGeneration";
-import { useSessionState } from "@/features/session-state/SessionStateContext";
+import { useAnswerSubmission } from "@/hooks/useAnswerSubmission";
+import { useQuestionGeneration } from "@/hooks/useQuestionGeneration";
+import { useSessionData } from "@/hooks/useSessionData";
+import { useSegmentNavigation } from "@/hooks/useSegmentNavigation";
+import { useSessionResults } from "@/hooks/useSessionResults";
 import type { IQuizQuestion } from "@/types/questions";
 
-type SessionQuizContextValue = {
+export type SessionQuizContextValue = {
   questions: IQuizQuestion[];
   isLoadingQuestions: boolean;
   questionError: string | null;
@@ -23,12 +19,14 @@ type SessionQuizContextValue = {
   resetQuizState: () => void;
 };
 
-const SessionQuizContext = createContext<SessionQuizContextValue | undefined>(
-  undefined,
-);
+export const SessionQuizContext = createContext<
+  SessionQuizContextValue | undefined
+>(undefined);
 
 export function SessionQuizProvider({ children }: { children: ReactNode }) {
-  const { session, currentSegment, appendSegmentResult } = useSessionState();
+  const { session } = useSessionData();
+  const { currentSegment } = useSegmentNavigation();
+  const { appendSegmentResult } = useSessionResults();
 
   const {
     questions,
@@ -77,14 +75,4 @@ export function SessionQuizProvider({ children }: { children: ReactNode }) {
       {children}
     </SessionQuizContext.Provider>
   );
-}
-
-export function useSessionQuiz() {
-  const context = useContext(SessionQuizContext);
-
-  if (!context) {
-    throw new Error("useSessionQuiz must be used within SessionQuizProvider.");
-  }
-
-  return context;
 }

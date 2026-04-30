@@ -1,5 +1,3 @@
-import { RSVP_MAX_WPM, RSVP_MIN_WPM } from "@/constants/rsvp";
-
 /**
  * Word letters (letters and digits) for supported scripts:
  *   - Latin: A-Z, a-z
@@ -98,59 +96,4 @@ const TOKEN_REGEX = new RegExp(
  */
 export const tokenizeForRsvp = (text: string): string[] => {
     return text.match(TOKEN_REGEX) ?? [];
-};
-
-/**
- * Detect the text direction of a string based on its first strong
- * directional character.
- *
- * @param text - The text to analyze.
- * @returns "rtl" if the first strong character is right-to-left,
- *          "ltr" otherwise.
- */
-export const getTextDirection = (text: string): "ltr" | "rtl" => {
-    const firstStrong = text.match(
-        /[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/,
-    );
-    return firstStrong ? "rtl" : "ltr";
-};
-
-/**
- * Determine the predominant text direction of a string by counting
- * RTL characters vs. total directional characters.
- *
- * This is better than checking only the first strong character because
- * it handles mixed-script text correctly — if the majority of letter-like
- * characters are RTL, the entire text is treated as RTL.
- *
- * @param text - The text to analyze.
- * @returns "rtl" if more than half of the directional characters are RTL,
- *          "ltr" otherwise.
- */
-export const getTextDirectionDominant = (text: string): "ltr" | "rtl" => {
-    if (!text) return "ltr";
-
-    // Matches any RTL character (Hebrew, Arabic, etc.)
-    const rtlChars = text.match(
-        /[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/g,
-    );
-    // Matches any LTR letter (Latin, Cyrillic, Greek, etc.)
-    const ltrChars = text.match(
-        /[A-Za-z\u00C0-\u024F\u1E00-\u1EFF\u0370-\u03FF\u0400-\u04FF]/g,
-    );
-
-    const rtlCount = rtlChars ? rtlChars.length : 0;
-    const ltrCount = ltrChars ? ltrChars.length : 0;
-
-    // If there are more RTL characters than LTR, treat as RTL
-    if (rtlCount > ltrCount) return "rtl";
-    return "ltr";
-};
-
-export const getRsvpIntervalMs = (wordsPerMinute: number): number => {
-    const boundedWpm = Math.min(
-        RSVP_MAX_WPM,
-        Math.max(RSVP_MIN_WPM, wordsPerMinute),
-    );
-    return Math.round(60000 / boundedWpm);
 };

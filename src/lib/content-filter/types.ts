@@ -1,0 +1,7 @@
+export enum CLASSIFICATION {
+  NORMAL,
+  TOC,
+  INDEX,
+  COPYRIGHT,
+  HEADER,
+}
