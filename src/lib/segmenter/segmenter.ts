@@ -1,16 +1,10 @@
 import { DEFAULT_MAX_TOKENS_PER_SEGMENT } from "@/constants/segmenter";
-import { tokenizeForRsvp } from "@/lib/rsvp";
+import { tokenizeForRsvp } from "@/lib/rsvp/tokens";
 import type { IReadingSegment } from "@/types/segments";
+import { splitIntoSentences } from "./sentences";
 
 type SegmentOptions = {
     maxTokensPerSegment?: number;
-};
-
-const splitIntoSentences = (text: string): string[] => {
-    return text
-        .split(/(?<=[.!?])\s+/)
-        .map((sentence) => sentence.trim())
-        .filter(Boolean);
 };
 
 const splitIntoSegments = (
@@ -52,6 +46,13 @@ const splitIntoSegments = (
     return segments;
 };
 
+/**
+ * Split text into reading segments based on sentence boundaries.
+ *
+ * @param text - The full text to segment.
+ * @param options - Optional configuration (maxTokensPerSegment).
+ * @returns An array of reading segments.
+ */
 export const segmentText = (
     text: string,
     options: SegmentOptions = {},

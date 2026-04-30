@@ -1,0 +1,33 @@
+@use "../../styles/tokens" as v;
+
+.quiz-options__list {
+  display: grid;
+  gap: v.$space-xs;
+}
+
+.quiz-options__option {
+  display: flex;
+  gap: v.$space-xs;
+  padding: v.$space-xs v.$space-sm;
+  border-radius: v.$radius-md;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+
+  input:disabled + span {
+    opacity: 0.7;
+  }
+}
+
+.quiz-options__option--correct {
+  background-color: rgba(118, 255, 118, 0.12);
+  border: 1px solid v.$color-success;
+}
+
+.quiz-options__option--incorrect {
+  background-color: rgba(255, 118, 118, 0.12);
+  border: 1px solid v.$color-danger;
+}

@@ -1,0 +1,43 @@
+@use "tokens" as v;
+
+@mixin field {
+  display: grid;
+  gap: v.$space-2xs;
+}
+
+@mixin label {
+  margin: 0;
+  font-weight: 600;
+  font-size: v.$font-size-label;
+}
+
+@mixin field-description {
+  margin: 0;
+  font-size: v.$font-size-helper;
+  opacity: 0.7;
+  line-height: 1.5;
+}
+
+@mixin field-value {
+  margin: 0;
+  font-size: v.$font-size-helper;
+  font-weight: 600;
+  color: v.$color-text-muted;
+}
+
+@mixin advanced-body {
+  display: grid;
+  gap: v.$space-md;
+  padding: 0 v.$space-md v.$space-md;
+}
+
+@mixin error-text {
+  color: v.$color-danger;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+@mixin helper-text {
+  font-size: v.$font-size-helper;
+  opacity: 0.8;
+}

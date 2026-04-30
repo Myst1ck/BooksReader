@@ -1,0 +1,52 @@
+@use "../../styles/tokens" as v;
+@use "../../styles/config-forms" as forms;
+
+.file-input__pdf-area {
+  @include forms.field;
+}
+
+.file-input__file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.file-input__file-label {
+  display: block;
+  padding: v.$space-lg;
+  border: 2px dashed v.$color-border-input;
+  border-radius: v.$radius-md;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+
+  &:hover {
+    border-color: v.$color-text-muted;
+    background-color: rgba(255, 255, 255, 0.03);
+  }
+}
+
+.file-input__file-name {
+  color: v.$color-white;
+  font-weight: 600;
+}
+
+.file-input__file-placeholder {
+  color: v.$color-text-muted;
+}
+
+.file-input__error-text {
+  @include forms.error-text;
+}
+
+.file-input__helper-text {
+  @include forms.helper-text;
+}

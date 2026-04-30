@@ -17,7 +17,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 # HTTP requests
 
 Use axios package for the HTTP requests
-Surround react http requests with react-query
+Wrap HTTP requests in hooks - DON'T CALL THEM FROM THE COMPONENT
 
 # React
 

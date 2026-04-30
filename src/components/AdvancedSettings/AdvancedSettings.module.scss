@@ -1,0 +1,21 @@
+@use "../../styles/config-forms" as forms;
+
+.advanced-settings {
+  @include forms.advanced-body;
+}
+
+.advanced-settings__field {
+  @include forms.field;
+}
+
+.advanced-settings__label {
+  @include forms.label;
+}
+
+.advanced-settings__field-description {
+  @include forms.field-description;
+}
+
+.advanced-settings__field-value {
+  @include forms.field-value;
+}

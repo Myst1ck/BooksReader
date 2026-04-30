@@ -3,12 +3,12 @@
 import type { ReactNode } from "react";
 
 import { SessionQuizProvider } from "@/features/session-quiz/SessionQuizContext";
-import { SessionStateProvider } from "@/features/session-state/SessionStateContext";
+import { SessionDataProvider } from "@/features/session-state/SessionDataProvider";
 
 export function SessionFlowProvider({ children }: { children: ReactNode }) {
   return (
-    <SessionStateProvider>
+    <SessionDataProvider>
       <SessionQuizProvider>{children}</SessionQuizProvider>
-    </SessionStateProvider>
+    </SessionDataProvider>
   );
 }

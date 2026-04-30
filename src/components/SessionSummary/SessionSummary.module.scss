@@ -1,47 +1,125 @@
 @use "../../styles/tokens" as v;
 
 .session-summary {
-    display: grid;
-    gap: v.$space-lg;
+  display: grid;
+  gap: v.$space-lg;
 }
 
 .session-summary__results-list {
-    display: grid;
-    gap: v.$space-sm;
+  display: grid;
+  gap: v.$space-sm;
 }
 
 .session-summary__result-card {
-    border: 1px solid v.$color-border-muted;
-    border-radius: v.$radius-md;
-    padding: v.$space-sm;
-    display: grid;
-    gap: v.$space-xs;
+  border: 1px solid v.$color-border-muted;
+  border-radius: v.$radius-md;
+  padding: v.$space-sm;
+  display: grid;
+  gap: v.$space-xs;
 }
 
 .session-summary__question-prompt {
-    font-weight: 600;
-    margin-bottom: v.$space-xs;
+  font-weight: 600;
+  margin-bottom: v.$space-xs;
 }
 
 .session-summary__wrong-answer {
-    color: v.$color-danger;
-    margin: 0;
+  color: v.$color-danger;
+  margin: 0;
 }
 
 .session-summary__correct-answer {
-    color: v.$color-success;
-    margin: 0;
+  color: v.$color-success;
+  margin: 0;
 }
 
 .session-summary__explanation {
-    color: v.$color-text-muted;
-    font-size: 0.9em;
-    margin: v.$space-xs 0 0;
-    padding-top: v.$space-xs;
-    border-top: 1px solid v.$color-border-muted;
+  color: v.$color-text-muted;
+  font-size: 0.9em;
+  margin: v.$space-xs 0 0;
+  padding-top: v.$space-xs;
+  border-top: 1px solid v.$color-border-muted;
 }
 
-.session-summary__restart-button {
-    width: fit-content;
-    padding: v.$space-sm v.$space-lg;
+.session-summary__actions-primary {
+  display: flex;
+  gap: v.$space-sm;
+  align-items: center;
+}
+
+.session-summary__continue-button {
+  flex: 1;
+  padding: v.$space-md v.$space-xl;
+  font-size: 1.125rem;
+  font-weight: 600;
+  background-color: v.$color-border-input;
+  color: #fff;
+  border: none;
+  border-radius: v.$radius-md;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: #777;
+  }
+}
+
+.session-summary__retry-button {
+  padding: v.$space-md v.$space-xl;
+  font-size: 1.125rem;
+  font-weight: 600;
+  background-color: v.$color-border-input;
+  color: #fff;
+  border: none;
+  border-radius: v.$radius-md;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: #777;
+  }
+}
+
+.session-summary__actions-export {
+  display: flex;
+  gap: v.$space-sm;
+  flex-wrap: wrap;
+}
+
+.session-summary__export-button {
+  padding: v.$space-md v.$space-xl;
+  font-size: 1.125rem;
+  font-weight: 600;
+  background-color: v.$color-border-input;
+  color: #fff;
+  border: none;
+  border-radius: v.$radius-md;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: #777;
+  }
+}
+
+.session-summary__actions-footer {
+  display: flex;
+  gap: v.$space-sm;
+  flex-wrap: wrap;
+}
+
+.session-summary__finish-button {
+  padding: v.$space-md v.$space-xl;
+  font-size: 1.125rem;
+  font-weight: 600;
+  background-color: v.$color-border-input;
+  color: #fff;
+  border: none;
+  border-radius: v.$radius-md;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: #777;
+  }
 }

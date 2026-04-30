@@ -1,27 +1,27 @@
 @use "../../../styles/tokens" as v;
 
 .finished-page {
-    display: grid;
-    gap: v.$space-lg;
+  display: grid;
+  gap: v.$space-lg;
 }
 
 .finished-page__download-button {
-    padding: v.$space-sm v.$space-lg;
-    width: fit-content;
-    background-color: v.$color-border-input;
-    color: #fff;
-    border: none;
-    border-radius: v.$radius-md;
-    cursor: pointer;
-    font-size: 1rem;
-    transition: background-color 0.15s ease;
+  padding: v.$space-sm v.$space-lg;
+  width: fit-content;
+  background-color: v.$color-border-input;
+  color: v.$color-white;
+  border: none;
+  border-radius: v.$radius-md;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.15s ease;
 
-    &:hover:not(:disabled) {
-        background-color: #777;
-    }
+  &:hover:not(:disabled) {
+    background-color: v.$color-bg-hover;
+  }
 
-    &:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-    }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 }

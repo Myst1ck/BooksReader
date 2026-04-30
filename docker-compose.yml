@@ -1,0 +1,43 @@
+# ==========================================
+# BooksReader — Docker Compose
+# ==========================================
+# Prerequisites:
+#   - A .env file at the project root containing:
+#       LLM_API_KEY, LLM_MODEL, LLM_BASE_URL
+#   - Podman (with compose plugin) or podman-compose
+# ==========================================
+# Usage (choose one):
+#   podman compose up -d --build      # build & start in background
+#   podman-compose up -d --build      # alternative CLI
+#   podman compose down               # stop & remove containers
+# ==========================================
+# Tip: If LLM_BASE_URL points to a service on your host,
+# use "host.containers.internal" instead of "localhost".
+# ==========================================
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: booksreader
+    ports:
+      - "3000:3000"
+    # Note: rootless Podman port-forwarding can be flaky with Tailscale.
+    # If external access doesn't work, run with:
+    #   podman run -d --name booksreader --network host ...
+    # or as root:
+    #   sudo podman-compose up -d
+    environment:
+      - LLM_API_KEY=${LLM_API_KEY}
+      - LLM_MODEL=${LLM_MODEL}
+      - LLM_BASE_URL=${LLM_BASE_URL}
+      - NODE_ENV=production
+    env_file:
+      - .env
+    restart: unless-stopped
+    # Optional: uncomment to limit memory usage
+    # deploy:
+    #   resources:
+    #     limits:
+    #       memory: 512M
