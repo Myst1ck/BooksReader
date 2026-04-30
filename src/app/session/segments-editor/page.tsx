@@ -1,36 +1,37 @@
 "use client";
 
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
 
 import type { IReadingSegment } from "@/types/segments";
 import { SegmentsEditor } from "@/components/SegmentsEditor/SegmentsEditor";
 import { useSessionData } from "@/hooks/useSessionData";
 import { useSegmentEditing } from "@/hooks/useSegmentEditing";
+import { useSessionRouter } from "@/hooks/useSessionRouter";
 import { useSessionStart } from "@/hooks/useSessionStart";
+import { SessionFlowRoute } from "@/types/session-flow";
 
 import styles from "./page.module.scss";
 
 export default function SegmentsEditorRoutePage() {
-  const router = useRouter();
+  const { navigate, redirect } = useSessionRouter();
   const { session } = useSessionData();
   const { updateSegments } = useSegmentEditing();
   const { resetSession } = useSessionStart();
 
   useEffect(() => {
     if (!session) {
-      router.replace("/session/setup");
+      redirect(SessionFlowRoute.Setup);
     }
-  }, [router, session]);
+  }, [redirect, session]);
 
   const handleSave = (segments: IReadingSegment[]) => {
     updateSegments(segments);
-    router.push("/session/reading");
+    navigate(SessionFlowRoute.Reading);
   };
 
   const handleCancel = () => {
     resetSession();
-    router.push("/session/setup");
+    navigate(SessionFlowRoute.Setup);
   };
 
   if (!session) {

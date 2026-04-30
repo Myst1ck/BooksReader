@@ -1,18 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 
 import { RSVPPlayer } from "@/components/RSVPPlayer/RSVPPlayer";
 import { useSessionQuiz } from "@/hooks/useSessionQuiz";
 import { useSessionData } from "@/hooks/useSessionData";
 import { useSegmentNavigation } from "@/hooks/useSegmentNavigation";
+import { useSessionRouter } from "@/hooks/useSessionRouter";
 import { useSessionExport } from "@/hooks/useSessionExport";
+import { SessionFlowRoute } from "@/types/session-flow";
 
 import styles from "./page.module.scss";
 
 export default function ReadingRoutePage() {
-  const router = useRouter();
+  const { navigate, redirect } = useSessionRouter();
   const { session } = useSessionData();
   const { currentSegment } = useSegmentNavigation();
   const { exportSession } = useSessionExport();
@@ -33,9 +34,9 @@ export default function ReadingRoutePage() {
   // Redirect to setup if there's no session or segment
   useEffect(() => {
     if (!session || !currentSegment) {
-      router.replace("/session/setup");
+      redirect(SessionFlowRoute.Setup);
     }
-  }, [currentSegment, router, session]);
+  }, [currentSegment, redirect, session]);
 
   // Prefetch questions as soon as the reading page mounts
   useEffect(() => {
@@ -56,11 +57,11 @@ export default function ReadingRoutePage() {
     }
 
     if (questions.length > 0) {
-      router.push("/session/quiz");
+      navigate(SessionFlowRoute.Quiz);
     } else {
-      router.push("/session/segment-result");
+      navigate(SessionFlowRoute.SegmentResult);
     }
-  }, [isLoadingQuestions, questions.length, readingCompleted, router]);
+  }, [isLoadingQuestions, questions.length, readingCompleted, navigate]);
 
   const handleReadingComplete = () => {
     setReadingCompleted(true);
@@ -68,9 +69,9 @@ export default function ReadingRoutePage() {
     // Read latest values from refs to avoid stale closure
     if (!isLoadingRef.current) {
       if (questionsRef.current.length > 0) {
-        router.push("/session/quiz");
+        navigate(SessionFlowRoute.Quiz);
       } else {
-        router.push("/session/segment-result");
+        navigate(SessionFlowRoute.SegmentResult);
       }
     }
   };

@@ -1,18 +1,19 @@
 "use client";
 
 import { useEffect, useCallback } from "react";
-import { useRouter } from "next/navigation";
 
 import { SessionSummary } from "@/components/SessionSummary/SessionSummary";
 import { useSessionQuiz } from "@/hooks/useSessionQuiz";
 import { useSessionData } from "@/hooks/useSessionData";
 import { useSessionStart } from "@/hooks/useSessionStart";
+import { useSessionRouter } from "@/hooks/useSessionRouter";
 import { useSessionExport } from "@/hooks/useSessionExport";
 import { useDownloadAllCsv } from "@/hooks/useDownloadAllCsv";
+import { SessionFlowRoute } from "@/types/session-flow";
 import { questionsToCsv, downloadCsv } from "@/lib/export/csv";
 
 export default function FinishedRoutePage() {
-  const router = useRouter();
+  const { navigate, redirect } = useSessionRouter();
   const { session } = useSessionData();
   const { resetSession } = useSessionStart();
   const { exportSession } = useSessionExport();
@@ -21,19 +22,19 @@ export default function FinishedRoutePage() {
 
   useEffect(() => {
     if (!session) {
-      router.replace("/session/setup");
+      redirect(SessionFlowRoute.Setup);
     }
-  }, [router, session]);
+  }, [redirect, session]);
 
   const handleContinue = useCallback(() => {
-    router.push("/session/reading");
-  }, [router]);
+    navigate(SessionFlowRoute.Reading);
+  }, [navigate]);
 
   const handleRetry = useCallback(() => {
     resetSession();
     resetQuizState();
-    router.push("/session/setup");
-  }, [resetSession, resetQuizState, router]);
+    navigate(SessionFlowRoute.Setup);
+  }, [resetSession, resetQuizState, navigate]);
 
   const handleDownloadCsv = useCallback(() => {
     if (!session) return;
@@ -49,8 +50,8 @@ export default function FinishedRoutePage() {
   const handleFinish = useCallback(() => {
     resetSession();
     resetQuizState();
-    router.push("/session/setup");
-  }, [resetSession, resetQuizState, router]);
+    navigate(SessionFlowRoute.Setup);
+  }, [resetSession, resetQuizState, navigate]);
 
   const handleSaveSession = useCallback(() => {
     exportSession();

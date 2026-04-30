@@ -1,11 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useMemo } from "react";
-import { useRouter } from "next/navigation";
 
 import { useSessionQuiz } from "@/hooks/useSessionQuiz";
 import { useSessionData } from "@/hooks/useSessionData";
 import { useSegmentNavigation } from "@/hooks/useSegmentNavigation";
+import { useSessionRouter } from "@/hooks/useSessionRouter";
 import { useSessionExport } from "@/hooks/useSessionExport";
 import { downloadCsv, questionsToCsv } from "@/lib/export/csv";
 import { SessionFlowRoute } from "@/types/session-flow";
@@ -14,7 +14,7 @@ import { useDownloadAllCsv } from "@/hooks/useDownloadAllCsv";
 import styles from "./page.module.scss";
 
 export default function SegmentResultRoutePage() {
-  const router = useRouter();
+  const { navigate, redirect } = useSessionRouter();
   const { session } = useSessionData();
   const { continueToNextSegment } = useSegmentNavigation();
   const { exportSession } = useSessionExport();
@@ -43,9 +43,9 @@ export default function SegmentResultRoutePage() {
 
   useEffect(() => {
     if (!session) {
-      router.replace("/session/setup");
+      redirect(SessionFlowRoute.Setup);
     }
-  }, [router, session]);
+  }, [redirect, session]);
 
   if (!session) {
     return null;
@@ -72,17 +72,17 @@ export default function SegmentResultRoutePage() {
               const nextView = continueToNextSegment();
               if (nextView === SessionFlowRoute.Finished) {
                 resetQuizState();
-                router.push("/session/finished");
+                navigate(SessionFlowRoute.Finished);
                 return;
               }
 
               if (nextView === SessionFlowRoute.Reading) {
                 resetQuizState();
-                router.push("/session/reading");
+                navigate(SessionFlowRoute.Reading);
                 return;
               }
 
-              router.replace("/session/setup");
+              redirect(SessionFlowRoute.Setup);
             }}
           >
             Continue
@@ -91,7 +91,7 @@ export default function SegmentResultRoutePage() {
             type="button"
             onClick={() => {
               resetQuizState();
-              router.push("/session/reading");
+              navigate(SessionFlowRoute.Reading);
             }}
           >
             Retry this segment
@@ -122,7 +122,7 @@ export default function SegmentResultRoutePage() {
             type="button"
             onClick={() => {
               resetQuizState();
-              router.push("/session/finished");
+              navigate(SessionFlowRoute.Finished);
             }}
           >
             Finish

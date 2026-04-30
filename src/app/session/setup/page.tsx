@@ -1,17 +1,17 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-
 import { UserInputForm } from "@/components/UserInputForm/UserInputForm";
 import { useSessionQuiz } from "@/hooks/useSessionQuiz";
 import { useSessionStart } from "@/hooks/useSessionStart";
+import { useSessionRouter } from "@/hooks/useSessionRouter";
 import { useSessionExport } from "@/hooks/useSessionExport";
+import { SessionFlowRoute } from "@/types/session-flow";
 import type { IReadingSession } from "@/types/sessions";
 
 import styles from "./page.module.scss";
 
 export default function SetupRoutePage() {
-  const router = useRouter();
+  const { navigate } = useSessionRouter();
   const { startSession } = useSessionStart();
   const { restoreSession } = useSessionExport();
   const { resetQuizState } = useSessionQuiz();
@@ -19,7 +19,7 @@ export default function SetupRoutePage() {
   const handleRestoreSession = (session: IReadingSession) => {
     restoreSession(session);
     resetQuizState();
-    router.push("/session/segments-editor");
+    navigate(SessionFlowRoute.SegmentsEditor);
   };
 
   return (
@@ -28,7 +28,7 @@ export default function SetupRoutePage() {
         onStartAction={async (payload) => {
           await startSession(payload);
           resetQuizState();
-          router.push("/session/segments-editor");
+          navigate(SessionFlowRoute.SegmentsEditor);
         }}
         onRestoreSessionAction={handleRestoreSession}
       />

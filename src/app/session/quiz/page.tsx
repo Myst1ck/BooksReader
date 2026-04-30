@@ -1,31 +1,32 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 import { ComprehensionQuiz } from "@/components/ComprehensionQuiz/ComprehensionQuiz";
 import { useSessionQuiz } from "@/hooks/useSessionQuiz";
 import { useSessionData } from "@/hooks/useSessionData";
+import { useSessionRouter } from "@/hooks/useSessionRouter";
 import { useSessionExport } from "@/hooks/useSessionExport";
+import { SessionFlowRoute } from "@/types/session-flow";
 
 import styles from "./page.module.scss";
 
 export default function QuizRoutePage() {
-  const router = useRouter();
+  const { navigate, redirect } = useSessionRouter();
   const { session } = useSessionData();
   const { exportSession } = useSessionExport();
   const { questions, submitAnswers } = useSessionQuiz();
 
   useEffect(() => {
     if (!session) {
-      router.replace("/session/setup");
+      redirect(SessionFlowRoute.Setup);
       return;
     }
 
     if (questions.length === 0) {
-      router.replace("/session/reading");
+      redirect(SessionFlowRoute.Reading);
     }
-  }, [questions.length, router, session]);
+  }, [questions.length, redirect, session]);
 
   if (!session || questions.length === 0) {
     return null;
@@ -47,10 +48,10 @@ export default function QuizRoutePage() {
         onSubmitAction={(answers) => {
           const didSubmit = submitAnswers(answers);
           if (!didSubmit) {
-            router.replace("/session/reading");
+            redirect(SessionFlowRoute.Reading);
             return;
           }
-          router.push("/session/segment-result");
+          navigate(SessionFlowRoute.SegmentResult);
         }}
       />
     </section>
