@@ -1,0 +1,6 @@
+@use "../../../styles/tokens" as v;
+
+.segments-editor-page {
+    display: grid;
+    gap: v.$space-md;
+}

@@ -1,0 +1,16 @@
+@use "../../../styles/tokens" as v;
+
+.segment-result-page {
+  display: grid;
+  gap: v.$space-md;
+}
+
+.segment-result-page__error {
+  color: #ff7676;
+}
+
+.segment-result-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: v.$space-sm;
+}

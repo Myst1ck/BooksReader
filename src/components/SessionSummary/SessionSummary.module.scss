@@ -1,0 +1,47 @@
+@use "../../styles/tokens" as v;
+
+.session-summary {
+    display: grid;
+    gap: v.$space-lg;
+}
+
+.session-summary__results-list {
+    display: grid;
+    gap: v.$space-sm;
+}
+
+.session-summary__result-card {
+    border: 1px solid v.$color-border-muted;
+    border-radius: v.$radius-md;
+    padding: v.$space-sm;
+    display: grid;
+    gap: v.$space-xs;
+}
+
+.session-summary__question-prompt {
+    font-weight: 600;
+    margin-bottom: v.$space-xs;
+}
+
+.session-summary__wrong-answer {
+    color: v.$color-danger;
+    margin: 0;
+}
+
+.session-summary__correct-answer {
+    color: v.$color-success;
+    margin: 0;
+}
+
+.session-summary__explanation {
+    color: v.$color-text-muted;
+    font-size: 0.9em;
+    margin: v.$space-xs 0 0;
+    padding-top: v.$space-xs;
+    border-top: 1px solid v.$color-border-muted;
+}
+
+.session-summary__restart-button {
+    width: fit-content;
+    padding: v.$space-sm v.$space-lg;
+}

@@ -1,0 +1,1 @@
+export const DEFAULT_MAX_TOKENS_PER_SEGMENT = 90;

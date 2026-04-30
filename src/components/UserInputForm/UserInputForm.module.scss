@@ -1,0 +1,109 @@
+@use "../../styles/tokens" as v;
+
+.input-form {
+    display: grid;
+    gap: v.$space-md;
+}
+
+.input-form__mode-toggle {
+    display: flex;
+    gap: 0;
+    border: 1px solid v.$color-border-input;
+    border-radius: v.$radius-md;
+    overflow: hidden;
+    width: fit-content;
+}
+
+.input-form__mode-button,
+.input-form__mode-button--active {
+    padding: v.$space-xs v.$space-md;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.input-form__mode-button {
+    background-color: transparent;
+    color: v.$color-text-muted;
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+    }
+}
+
+.input-form__mode-button--active {
+    background-color: v.$color-border-input;
+    color: #fff;
+}
+
+.input-form__label {
+    display: grid;
+    gap: v.$space-2xs;
+}
+
+.input-form__textarea {
+    padding: v.$space-sm;
+    border-radius: v.$radius-md;
+    border: 1px solid v.$color-border-input;
+}
+
+.input-form__pdf-area {
+    display: grid;
+    gap: v.$space-2xs;
+}
+
+.input-form__file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+.input-form__file-label {
+    display: block;
+    padding: v.$space-lg;
+    border: 2px dashed v.$color-border-input;
+    border-radius: v.$radius-md;
+    cursor: pointer;
+    text-align: center;
+    transition:
+        border-color 0.15s ease,
+        background-color 0.15s ease;
+
+    &:hover {
+        border-color: v.$color-text-muted;
+        background-color: rgba(255, 255, 255, 0.03);
+    }
+}
+
+.input-form__file-name {
+    color: #fff;
+    font-weight: 600;
+}
+
+.input-form__file-placeholder {
+    color: v.$color-text-muted;
+}
+
+.input-form__error-text {
+    color: v.$color-danger;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.input-form__submit-button {
+    padding: v.$space-sm v.$space-lg;
+}
+
+.input-form__helper-text {
+    font-size: v.$font-size-helper;
+    opacity: 0.8;
+}

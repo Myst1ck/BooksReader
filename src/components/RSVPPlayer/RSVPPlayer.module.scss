@@ -1,0 +1,74 @@
+@use "../../styles/tokens" as v;
+
+.rsvp-player {
+    display: grid;
+    gap: v.$space-xl;
+}
+
+.rsvp-player__word-display {
+    min-height: 180px;
+    border: 1px solid v.$color-border-muted;
+    border-radius: v.$radius-xl;
+    display: grid;
+    place-items: center;
+    font-size: v.$font-size-rsvp-word;
+    font-weight: 700;
+
+    // RSVP optimal recognition point anchor — a subtle red marker
+    // helps the reader's eye focus on the center of the word.
+    &::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 2px;
+        height: 1.25em;
+        background: rgba(255, 0, 0, 0.18);
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+    }
+
+    position: relative;
+}
+
+.rsvp-player__word {
+    // Ensure the word itself is inline so dir="rtl" renders correctly
+    display: inline;
+    // Slight letter-spacing for readability at high speeds
+    letter-spacing: 0.02em;
+}
+
+.rsvp-player__controls {
+    display: flex;
+    gap: v.$space-md;
+    align-items: center;
+}
+
+.rsvp-player__progress-label {
+    font-size: v.$font-size-label;
+    color: v.$color-text-muted;
+}
+
+.rsvp-player__time-left {
+    display: flex;
+    gap: v.$space-lg;
+    justify-content: center;
+    font-size: v.$font-size-label;
+    font-variant-numeric: tabular-nums;
+    color: v.$color-text-muted;
+}
+
+.rsvp-player__speed-controls {
+    display: flex;
+    gap: v.$space-sm;
+    align-items: center;
+    justify-content: center;
+}
+
+.rsvp-player__speed-value {
+    font-size: v.$font-size-label;
+    font-variant-numeric: tabular-nums;
+    color: v.$color-text-muted;
+    min-width: 6ch;
+    text-align: center;
+}

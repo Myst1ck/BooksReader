@@ -1,0 +1,6 @@
+@use "../../styles/tokens" as v;
+
+.question-option {
+  display: flex;
+  gap: v.$space-xs;
+}

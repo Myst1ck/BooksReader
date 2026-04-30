@@ -1,0 +1,19 @@
+@use "../../styles/tokens" as v;
+
+.session-layout {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  padding: v.$space-xl;
+  display: grid;
+  gap: v.$space-lg;
+}
+
+.session-layout__header {
+  display: grid;
+  gap: v.$space-2xs;
+}
+
+.session-layout__progress {
+  font-size: v.$font-size-helper;
+  opacity: 0.8;
+}
