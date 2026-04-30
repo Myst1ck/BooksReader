@@ -3,7 +3,8 @@
 import { getTextDirectionDominant } from "@/lib/rsvp/direction";
 import type { IReadingSegment } from "@/types/segments";
 
-import editorStyles from "../SegmentsEditor/SegmentsEditor.module.scss";
+import { SegmentTextEditor } from "../SegmentTextEditor/SegmentTextEditor";
+import styles from "./SegmentItem.module.scss";
 
 // ── Helpers ──────────────────────────────────────────────────────────
 
@@ -49,28 +50,33 @@ export function SegmentItem({
   onMoveDownAction,
   onRemoveAction,
 }: SegmentItemProps) {
-  const s = editorStyles;
   const segmentDir = getTextDirectionDominant(segment.text);
 
   return (
-    <li key={`${segment.id}-${index}`} className={s["segments-editor__item"]}>
-      <div className={s["segments-editor__item-header"]}>
-        <span className={s["segments-editor__item-index"]}>
+    <li
+      key={`${segment.id}-${index}`}
+      className={styles["segments-editor__item"]}
+    >
+      <div className={styles["segments-editor__item-header"]}>
+        <span className={styles["segments-editor__item-index"]}>
           Segment {index + 1}
         </span>
 
-        <span className={s["segments-editor__item-word-count"]}>
+        <span className={styles["segments-editor__item-word-count"]}>
           {wordCount} tokens
         </span>
 
-        <span className={s["segments-editor__item-preview"]} dir={segmentDir}>
+        <span
+          className={styles["segments-editor__item-preview"]}
+          dir={segmentDir}
+        >
           {getPreview(segment.text)}
         </span>
 
-        <div className={s["segments-editor__item-actions"]}>
+        <div className={styles["segments-editor__item-actions"]}>
           <button
             type="button"
-            className={s["segments-editor__icon-button"]}
+            className={styles["segments-editor__icon-button"]}
             onClick={() => onMoveUpAction(index)}
             disabled={index === 0}
             aria-label="Move segment up"
@@ -80,7 +86,7 @@ export function SegmentItem({
           </button>
           <button
             type="button"
-            className={s["segments-editor__icon-button"]}
+            className={styles["segments-editor__icon-button"]}
             onClick={() => onMoveDownAction(index)}
             disabled={index === totalSegments - 1}
             aria-label="Move segment down"
@@ -90,7 +96,7 @@ export function SegmentItem({
           </button>
           <button
             type="button"
-            className={s["segments-editor__icon-button"]}
+            className={styles["segments-editor__icon-button"]}
             onClick={() => onStartEditAction(index)}
             aria-label="Edit segment"
             title="Edit"
@@ -99,7 +105,7 @@ export function SegmentItem({
           </button>
           <button
             type="button"
-            className={s["segments-editor__icon-button"]}
+            className={styles["segments-editor__icon-button"]}
             onClick={() => onRemoveAction(index)}
             aria-label="Remove segment"
             title="Remove"
@@ -109,38 +115,20 @@ export function SegmentItem({
         </div>
       </div>
 
-      <div className={s["segments-editor__item-body"]}>
+      <div className={styles["segments-editor__item-body"]}>
         {isEditing ? (
-          <div className={s["segments-editor__edit-area"]}>
-            <textarea
-              className={s["segments-editor__edit-textarea"]}
-              value={editText}
-              onChange={(e) => onEditTextChangeAction(e.target.value)}
-              rows={8}
-              placeholder="Enter segment text..."
-              autoFocus
-              dir={segmentDir}
-            />
-            <div className={s["segments-editor__edit-actions"]}>
-              <button
-                type="button"
-                className={s["segments-editor__save-edit-button"]}
-                onClick={() => onSaveEditAction(index)}
-                disabled={!editText.trim()}
-              >
-                Save
-              </button>
-              <button
-                type="button"
-                className={s["segments-editor__cancel-edit-button"]}
-                onClick={onCancelEditAction}
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
+          <SegmentTextEditor
+            editText={editText}
+            textDirection={segmentDir}
+            onEditTextChangeAction={onEditTextChangeAction}
+            onSaveAction={() => onSaveEditAction(index)}
+            onCancelAction={onCancelEditAction}
+          />
         ) : (
-          <pre className={s["segments-editor__item-text"]} dir={segmentDir}>
+          <pre
+            className={styles["segments-editor__item-text"]}
+            dir={segmentDir}
+          >
             {segment.text || "(empty)"}
           </pre>
         )}

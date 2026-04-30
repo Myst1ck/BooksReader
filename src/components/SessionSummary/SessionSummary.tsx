@@ -2,6 +2,7 @@
 
 import type { IReadingSession } from "@/types/sessions";
 import type { ISegmentResult } from "@/types/segments";
+import { SaveButton } from "@/components/SaveButton/SaveButton";
 import styles from "./SessionSummary.module.scss";
 
 type SessionSummaryProps = {
@@ -152,13 +153,7 @@ export function SessionSummary({
         )}
 
         {onSaveSessionAction && (
-          <button
-            type="button"
-            onClick={onSaveSessionAction}
-            className={styles["session-summary__save-button"]}
-          >
-            Save session
-          </button>
+          <SaveButton variant="primary" onClickAction={onSaveSessionAction} />
         )}
       </div>
     </section>

@@ -7,6 +7,7 @@ import { useSessionData } from "@/hooks/useSessionData";
 import { useSegmentNavigation } from "@/hooks/useSegmentNavigation";
 import { useSessionRouter } from "@/hooks/useSessionRouter";
 import { useSessionExport } from "@/hooks/useSessionExport";
+import { SaveButton } from "@/components/SaveButton/SaveButton";
 import { downloadCsv, questionsToCsv } from "@/lib/export/csv";
 import { SessionFlowRoute } from "@/types/session-flow";
 import { useDownloadAllCsv } from "@/hooks/useDownloadAllCsv";
@@ -127,9 +128,7 @@ export default function SegmentResultRoutePage() {
           >
             Finish
           </button>
-          <button type="button" onClick={exportSession}>
-            Save session
-          </button>
+          <SaveButton variant="outlined" onClickAction={exportSession} />
         </div>
       </div>
     </section>

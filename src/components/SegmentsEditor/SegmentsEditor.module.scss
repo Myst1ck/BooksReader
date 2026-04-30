@@ -1,264 +1,110 @@
 @use "../../styles/tokens" as v;
+@use "../../styles/config-forms" as forms;
 
 .segments-editor {
-    display: grid;
-    gap: v.$space-md;
+  display: grid;
+  gap: v.$space-md;
 }
 
 .segments-editor__header {
-    display: grid;
-    gap: v.$space-2xs;
+  @include forms.field;
 }
 
 .segments-editor__title {
-    margin: 0;
-    font-size: 1.25rem;
+  margin: 0;
+  font-size: 1.25rem;
 }
 
 .segments-editor__summary {
-    margin: 0;
-    font-size: v.$font-size-helper;
-    opacity: 0.8;
+  @include forms.helper-text;
 }
 
 /* Action bar — always visible at the top */
 .segments-editor__action-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: v.$space-sm;
-    padding: v.$space-sm 0;
-    border-bottom: 1px solid v.$color-border-input;
+  display: flex;
+  flex-wrap: wrap;
+  gap: v.$space-sm;
+  padding: v.$space-sm 0;
+  border-bottom: 1px solid v.$color-border-input;
 }
 
 .segments-editor__empty {
-    padding: v.$space-lg;
-    text-align: center;
-    border: 2px dashed v.$color-border-input;
-    border-radius: v.$radius-md;
-    opacity: 0.8;
+  padding: v.$space-lg;
+  text-align: center;
+  border: 2px dashed v.$color-border-input;
+  border-radius: v.$radius-md;
+  opacity: 0.8;
 }
 
 .segments-editor__list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: v.$space-sm;
-}
-
-.segments-editor__item {
-    border: 1px solid v.$color-border-input;
-    border-radius: v.$radius-md;
-    overflow: hidden;
-}
-
-.segments-editor__item-header {
-    display: flex;
-    align-items: center;
-    gap: v.$space-xs;
-    padding: v.$space-xs v.$space-sm;
-    background-color: rgba(255, 255, 255, 0.04);
-
-    &:hover {
-        background-color: rgba(255, 255, 255, 0.08);
-    }
-}
-
-.segments-editor__item-index {
-    font-weight: 600;
-    font-size: 0.85rem;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.segments-editor__item-word-count {
-    font-size: 0.75rem;
-    opacity: 0.65;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.segments-editor__item-preview {
-    font-size: 0.8rem;
-    opacity: 0.55;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    flex: 1;
-    min-width: 0;
-}
-
-.segments-editor__item-actions {
-    display: flex;
-    gap: 2px;
-    flex-shrink: 0;
-}
-
-.segments-editor__icon-button {
-    background: none;
-    border: 1px solid transparent;
-    cursor: pointer;
-    padding: 2px 6px;
-    font-size: 0.85rem;
-    border-radius: 4px;
-    color: v.$color-text-muted;
-    line-height: 1.4;
-    transition:
-        background-color 0.15s ease,
-        border-color 0.15s ease;
-
-    &:hover:not(:disabled) {
-        background-color: rgba(255, 255, 255, 0.08);
-        border-color: v.$color-border-input;
-    }
-
-    &:disabled {
-        opacity: 0.3;
-        cursor: not-allowed;
-    }
-}
-
-.segments-editor__item-body {
-    border-top: 1px solid v.$color-border-input;
-    padding: v.$space-sm;
-}
-
-/* Segment text preview — prevent horizontal overflow */
-.segments-editor__item-text {
-    margin: 0;
-    font-family: inherit;
-    font-size: 0.85rem;
-    line-height: 1.6;
-    word-break: break-word;
-    overflow-wrap: break-word;
-    white-space: pre-wrap;
-    max-height: 200px;
-    overflow-x: hidden;
-    overflow-y: auto;
-    box-sizing: border-box;
-    padding: 0;
-}
-
-.segments-editor__edit-area {
-    display: grid;
-    gap: v.$space-xs;
-}
-
-.segments-editor__edit-textarea {
-    width: 100%;
-    padding: v.$space-xs v.$space-sm;
-    border: 1px solid v.$color-border-input;
-    border-radius: 4px;
-    font-family: inherit;
-    font-size: 0.85rem;
-    line-height: 1.6;
-    resize: vertical;
-    min-height: 100px;
-    box-sizing: border-box;
-    overflow-x: hidden;
-    overflow-wrap: break-word;
-    white-space: pre-wrap;
-}
-
-.segments-editor__edit-actions {
-    display: flex;
-    gap: v.$space-xs;
-}
-
-.segments-editor__save-edit-button {
-    padding: v.$space-xs v.$space-sm;
-    border: 1px solid v.$color-border-input;
-    border-radius: 4px;
-    background: v.$color-border-input;
-    color: #fff;
-    cursor: pointer;
-    font-size: 0.85rem;
-
-    &:hover:not(:disabled) {
-        opacity: 0.9;
-    }
-
-    &:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-    }
-}
-
-.segments-editor__cancel-edit-button {
-    padding: v.$space-xs v.$space-sm;
-    border: 1px solid v.$color-border-input;
-    border-radius: 4px;
-    background: transparent;
-    color: v.$color-text-muted;
-    cursor: pointer;
-    font-size: 0.85rem;
-
-    &:hover {
-        background-color: rgba(255, 255, 255, 0.08);
-    }
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: v.$space-sm;
 }
 
 /* Primary buttons */
 .segments-editor__save-button {
-    padding: v.$space-xs v.$space-lg;
-    border: 1px solid v.$color-border-input;
-    border-radius: v.$radius-md;
-    background: v.$color-border-input;
-    color: #fff;
-    cursor: pointer;
-    font-size: 0.9rem;
+  padding: v.$space-xs v.$space-lg;
+  border: 1px solid v.$color-border-input;
+  border-radius: v.$radius-md;
+  background: v.$color-border-input;
+  color: v.$color-white;
+  cursor: pointer;
+  font-size: 0.9rem;
 
-    &:hover {
-        opacity: 0.9;
-    }
+  &:hover {
+    opacity: 0.9;
+  }
 }
 
 .segments-editor__download-button {
-    padding: v.$space-xs v.$space-lg;
-    border: 1px solid v.$color-border-input;
-    border-radius: v.$radius-md;
-    background: transparent;
-    color: v.$color-text-muted;
-    cursor: pointer;
-    font-size: 0.9rem;
+  padding: v.$space-xs v.$space-lg;
+  border: 1px solid v.$color-border-input;
+  border-radius: v.$radius-md;
+  background: transparent;
+  color: v.$color-text-muted;
+  cursor: pointer;
+  font-size: 0.9rem;
 
-    &:hover {
-        background-color: rgba(255, 255, 255, 0.08);
-        color: #fff;
-    }
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: v.$color-white;
+  }
 }
 
 .segments-editor__cancel-button {
-    padding: v.$space-xs v.$space-lg;
-    border: 1px solid transparent;
-    border-radius: v.$radius-md;
-    background: transparent;
-    color: v.$color-text-muted;
-    cursor: pointer;
-    font-size: 0.9rem;
+  padding: v.$space-xs v.$space-lg;
+  border: 1px solid transparent;
+  border-radius: v.$radius-md;
+  background: transparent;
+  color: v.$color-text-muted;
+  cursor: pointer;
+  font-size: 0.9rem;
 
-    &:hover {
-        background-color: rgba(255, 255, 255, 0.06);
-    }
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+  }
 }
 
 /* "Add segment" dashed button — pushed to the right end */
 .segments-editor__add-button {
-    margin-left: auto;
-    padding: v.$space-xs v.$space-md;
-    border: 2px dashed v.$color-border-input;
-    border-radius: v.$radius-md;
-    background: transparent;
-    color: v.$color-text-muted;
-    cursor: pointer;
-    font-size: 0.9rem;
-    transition:
-        border-color 0.15s ease,
-        color 0.15s ease;
-    width: auto;
+  margin-left: auto;
+  padding: v.$space-xs v.$space-md;
+  border: 2px dashed v.$color-border-input;
+  border-radius: v.$radius-md;
+  background: transparent;
+  color: v.$color-text-muted;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+  width: auto;
 
-    &:hover {
-        border-color: rgba(255, 255, 255, 0.3);
-        color: #fff;
-    }
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: v.$color-white;
+  }
 }

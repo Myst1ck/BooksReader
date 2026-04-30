@@ -3,6 +3,7 @@
 import { useEffect, useCallback } from "react";
 
 import { ComprehensionQuiz } from "@/components/ComprehensionQuiz/ComprehensionQuiz";
+import { SaveButton } from "@/components/SaveButton/SaveButton";
 import { useSessionQuiz } from "@/hooks/useSessionQuiz";
 import { useSessionData } from "@/hooks/useSessionData";
 import { useSessionRouter } from "@/hooks/useSessionRouter";
@@ -49,13 +50,7 @@ export default function QuizRoutePage() {
   return (
     <section className={styles["quiz-page"]}>
       <div className={styles["quiz-page__actions"]}>
-        <button
-          type="button"
-          className={styles["quiz-page__save-button"]}
-          onClick={exportSession}
-        >
-          Save session
-        </button>
+        <SaveButton variant="outlined" onClickAction={exportSession} />
       </div>
       <ComprehensionQuiz questions={questions} onSubmitAction={handleSubmit} />
     </section>

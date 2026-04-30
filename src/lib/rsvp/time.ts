@@ -1,3 +1,35 @@
+import type { IReadingSegment } from "@/types/segments";
+
+/**
+ * Calculate the remaining time for the current segment and the entire session.
+ *
+ * @param tokens       - Tokens of the current segment.
+ * @param currentIndex - Current token index within the segment.
+ * @param intervalMs   - Milliseconds per token.
+ * @param segments     - All segments of the session (required for session time).
+ * @param segmentIndex - Index of the current segment within the session.
+ * @returns Object with `segmentTimeMs` and `sessionTimeMs`.
+ */
+export function getRemainingTime(
+  tokens: string[],
+  currentIndex: number,
+  intervalMs: number,
+  segments?: IReadingSegment[],
+  segmentIndex?: number,
+): { segmentTimeMs: number; sessionTimeMs: number } {
+  const remainingTokens = tokens.length - (currentIndex + 1);
+  const segmentTimeMs = remainingTokens * intervalMs;
+
+  let sessionTimeMs = segmentTimeMs;
+  if (segments && segmentIndex !== undefined) {
+    for (let i = segmentIndex + 1; i < segments.length; i++) {
+      sessionTimeMs += segments[i].tokens.length * intervalMs;
+    }
+  }
+
+  return { segmentTimeMs, sessionTimeMs };
+}
+
 /**
  * Format a duration in milliseconds to a human-readable time string.
  *

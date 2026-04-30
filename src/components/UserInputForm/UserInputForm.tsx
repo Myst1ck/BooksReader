@@ -145,7 +145,7 @@ export function UserInputForm({
           inputRef={pdfExtraction.fileInputRef}
           accept=".pdf,application/pdf"
           id="pdf-upload"
-          onFileSelect={pdfExtraction.selectFile}
+          onFileSelectAction={pdfExtraction.selectFile}
           selectedFile={pdfExtraction.pdfFile}
           placeholder="Click to select a PDF file..."
           error={pdfExtraction.error}
@@ -155,7 +155,7 @@ export function UserInputForm({
           inputRef={sessionFileInputRef}
           accept=".json,application/json"
           id="session-upload"
-          onFileSelect={handleSessionFileSelect}
+          onFileSelectAction={handleSessionFileSelect}
           selectedFile={sessionFile}
           placeholder="Click to select a session JSON file..."
           error={sessionError}

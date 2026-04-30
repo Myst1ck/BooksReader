@@ -123,19 +123,3 @@
     background-color: #777;
   }
 }
-
-.session-summary__save-button {
-  padding: v.$space-md v.$space-xl;
-  font-size: 1.125rem;
-  font-weight: 600;
-  background-color: v.$color-border-input;
-  color: #fff;
-  border: none;
-  border-radius: v.$radius-md;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-
-  &:hover {
-    background-color: #777;
-  }
-}

@@ -1,0 +1,38 @@
+@use "../../styles/tokens" as v;
+
+.speed-control {
+  display: flex;
+  gap: v.$space-sm;
+  align-items: center;
+  justify-content: center;
+}
+
+.speed-control__button {
+  padding: v.$space-md v.$space-lg;
+  font-size: 1.25rem;
+  font-weight: 600;
+  min-width: 48px;
+  background-color: v.$color-border-input;
+  color: v.$color-white;
+  border: none;
+  border-radius: v.$radius-md;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background-color: v.$color-bg-hover;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.speed-control__value {
+  font-size: v.$font-size-label;
+  font-variant-numeric: tabular-nums;
+  color: v.$color-text-muted;
+  min-width: 6ch;
+  text-align: center;
+}

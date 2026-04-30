@@ -1,0 +1,35 @@
+@use "../../styles/tokens" as v;
+
+.save-button {
+  border-radius: v.$radius-md;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: v.$space-sm v.$space-lg;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  // ── Primary (filled) ──────────────────────────────────────────────
+  &--primary {
+    background-color: v.$color-border-input;
+    color: v.$color-white;
+    border: none;
+
+    &:hover {
+      background-color: v.$color-bg-hover;
+    }
+  }
+
+  // ── Outlined (transparent) ────────────────────────────────────────
+  &--outlined {
+    background-color: transparent;
+    color: v.$color-text-muted;
+    border: 1px solid v.$color-border-input;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: v.$color-white;
+    }
+  }
+}

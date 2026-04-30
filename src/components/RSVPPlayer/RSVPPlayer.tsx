@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { RSVP_MAX_WPM, RSVP_MIN_WPM, RSVP_SPEED_STEP } from "@/constants/rsvp";
+import { RSVP_MIN_WPM } from "@/constants/rsvp";
 import { useSessionData } from "@/hooks/useSessionData";
 import { useWordsPerMinute } from "@/hooks/useWordsPerMinute";
-import { formatTime } from "@/lib/rsvp/time";
+import { formatTime, getRemainingTime } from "@/lib/rsvp/time";
 import {
   clampWpm,
   getProgress,
@@ -13,6 +13,8 @@ import {
   persistSpeed,
 } from "@/lib/rsvp/speed";
 import { getTextDirection } from "@/lib/rsvp/direction";
+import { SpeedControl } from "@/components/SpeedControl/SpeedControl";
+import { SaveButton } from "@/components/SaveButton/SaveButton";
 
 import styles from "./RSVPPlayer.module.scss";
 
@@ -48,21 +50,23 @@ export function RSVPPlayer({
   const progress = getProgress(tokens.length, index);
 
   // Compute remaining time estimates for the segment and the whole session
-  const { segmentTimeMs, sessionTimeMs } = useMemo(() => {
-    const remainingTokens = tokens.length - (index + 1);
-    const segMs = remainingTokens * intervalMs;
-    let sessMs = segMs;
-    if (session) {
-      for (
-        let i = session.currentSegmentIndex + 1;
-        i < session.segments.length;
-        i++
-      ) {
-        sessMs += session.segments[i].tokens.length * intervalMs;
-      }
-    }
-    return { segmentTimeMs: segMs, sessionTimeMs: sessMs };
-  }, [tokens.length, index, intervalMs, session]);
+  const { segmentTimeMs, sessionTimeMs } = useMemo(
+    () =>
+      getRemainingTime(
+        tokens,
+        index,
+        intervalMs,
+        session?.segments,
+        session?.currentSegmentIndex,
+      ),
+    [
+      tokens,
+      index,
+      intervalMs,
+      session?.segments,
+      session?.currentSegmentIndex,
+    ],
+  );
 
   const resetProgress = () => {
     setIndex(0);
@@ -141,37 +145,11 @@ export function RSVPPlayer({
         </span>
 
         {onSaveSessionAction && (
-          <button
-            type="button"
-            onClick={onSaveSessionAction}
-            className={styles["rsvp-player__save-button"]}
-          >
-            Save session
-          </button>
+          <SaveButton variant="outlined" onClickAction={onSaveSessionAction} />
         )}
       </div>
 
-      <div className={styles["rsvp-player__speed-controls"]}>
-        <button
-          type="button"
-          onClick={() => handleSpeedChange(-RSVP_SPEED_STEP)}
-          disabled={speedWpm <= RSVP_MIN_WPM}
-          aria-label="Slow down"
-        >
-          −
-        </button>
-        <span className={styles["rsvp-player__speed-value"]}>
-          {speedWpm} wpm
-        </span>
-        <button
-          type="button"
-          onClick={() => handleSpeedChange(RSVP_SPEED_STEP)}
-          disabled={speedWpm >= RSVP_MAX_WPM}
-          aria-label="Speed up"
-        >
-          +
-        </button>
-      </div>
+      <SpeedControl speedWpm={speedWpm} onSpeedChange={handleSpeedChange} />
     </section>
   );
 }

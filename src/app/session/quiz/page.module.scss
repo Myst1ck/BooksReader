@@ -9,21 +9,3 @@
   display: flex;
   justify-content: flex-end;
 }
-
-.quiz-page__save-button {
-  padding: v.$space-xs v.$space-md;
-  border: 1px solid v.$color-border-input;
-  border-radius: v.$radius-md;
-  background: transparent;
-  color: v.$color-text-muted;
-  cursor: pointer;
-  font-size: v.$font-size-label;
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
-
-  &:hover {
-    background-color: rgba(255, 255, 255, 0.08);
-    color: v.$color-white;
-  }
-}

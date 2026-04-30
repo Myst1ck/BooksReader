@@ -2,12 +2,12 @@
 
 import { useRef } from "react";
 
-import styles from "../UserInputForm/UserInputForm.module.scss";
+import styles from "./FileInput.module.scss";
 
 type FileInputProps = {
   accept: string;
   id: string;
-  onFileSelect: (file: File | null) => void;
+  onFileSelectAction: (file: File | null) => void;
   selectedFile: File | null;
   placeholder: string;
   error?: string | null;
@@ -17,7 +17,7 @@ type FileInputProps = {
 export function FileInput({
   accept,
   id,
-  onFileSelect,
+  onFileSelectAction,
   selectedFile,
   placeholder,
   error,
@@ -26,29 +26,31 @@ export function FileInput({
   const inputRef = useRef<HTMLInputElement>(null);
 
   return (
-    <div className={styles["input-form__pdf-area"]}>
+    <div className={styles["file-input__pdf-area"]}>
       <input
         ref={inputRef}
         type="file"
         accept={accept}
-        onChange={(event) => onFileSelect(event.target.files?.[0] ?? null)}
-        className={styles["input-form__file-input"]}
+        onChange={(event) =>
+          onFileSelectAction(event.target.files?.[0] ?? null)
+        }
+        className={styles["file-input__file-input"]}
         id={id}
       />
-      <label htmlFor={id} className={styles["input-form__file-label"]}>
+      <label htmlFor={id} className={styles["file-input__file-label"]}>
         {selectedFile ? (
-          <span className={styles["input-form__file-name"]}>
+          <span className={styles["file-input__file-name"]}>
             {selectedFile.name}
           </span>
         ) : (
-          <span className={styles["input-form__file-placeholder"]}>
+          <span className={styles["file-input__file-placeholder"]}>
             {placeholder}
           </span>
         )}
       </label>
-      {error && <p className={styles["input-form__error-text"]}>{error}</p>}
+      {error && <p className={styles["file-input__error-text"]}>{error}</p>}
       {helperText && (
-        <p className={styles["input-form__helper-text"]}>{helperText}</p>
+        <p className={styles["file-input__helper-text"]}>{helperText}</p>
       )}
     </div>
   );

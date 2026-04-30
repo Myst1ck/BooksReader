@@ -4,6 +4,7 @@ import { useCallback, useMemo, useState } from "react";
 
 import type { IQuizQuestion } from "@/types/questions";
 import { scoreAnswers } from "@/lib/scoring/score";
+import { QuizOptions } from "@/components/QuizOptions/QuizOptions";
 
 import styles from "./ComprehensionQuiz.module.scss";
 
@@ -82,40 +83,14 @@ export function ComprehensionQuiz({
         <p>
           <strong>Q{currentIndex + 1}.</strong> {currentQuestion.prompt}
         </p>
-        <div className={styles["comprehension-quiz__options-list"]}>
-          {currentQuestion.options.map((option, optionIndex) => {
-            const isSelected = answers[currentIndex] === optionIndex;
-
-            const optionModifier = feedbackForCurrent
-              ? optionIndex === feedbackForCurrent.correctIndex
-                ? "correct"
-                : optionIndex === feedbackForCurrent.selectedIndex &&
-                    !feedbackForCurrent.isCorrect
-                  ? "incorrect"
-                  : ""
-              : "";
-
-            return (
-              <label
-                key={`${currentQuestion.id}-${optionIndex}`}
-                className={
-                  optionModifier
-                    ? `${styles["comprehension-quiz__option"]} ${styles[`comprehension-quiz__option--${optionModifier}`]}`
-                    : styles["comprehension-quiz__option"]
-                }
-              >
-                <input
-                  type="radio"
-                  name={`question-${currentQuestion.id}`}
-                  checked={isSelected}
-                  disabled={hasAnsweredCurrent}
-                  onChange={() => handleSelectOption(optionIndex)}
-                />
-                <span>{option}</span>
-              </label>
-            );
-          })}
-        </div>
+        <QuizOptions
+          questionId={currentQuestion.id}
+          options={currentQuestion.options}
+          selectedIndex={selectedIndex}
+          disabled={hasAnsweredCurrent}
+          feedback={feedbackForCurrent}
+          onSelectAction={handleSelectOption}
+        />
 
         {feedbackForCurrent && (
           <p

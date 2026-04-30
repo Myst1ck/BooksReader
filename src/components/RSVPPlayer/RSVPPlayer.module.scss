@@ -49,14 +49,14 @@
   font-size: 1.125rem;
   font-weight: 600;
   background-color: v.$color-border-input;
-  color: #fff;
+  color: v.$color-white;
   border: none;
   border-radius: v.$radius-md;
   cursor: pointer;
   transition: background-color 0.15s ease;
 
   &:hover {
-    background-color: #777;
+    background-color: v.$color-bg-hover;
   }
 }
 
@@ -84,60 +84,4 @@
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
   color: v.$color-text-muted;
-}
-
-.rsvp-player__save-button {
-  padding: v.$space-sm v.$space-lg;
-  font-size: 1rem;
-  font-weight: 600;
-  background-color: transparent;
-  color: v.$color-text-muted;
-  border: 1px solid v.$color-border-input;
-  border-radius: v.$radius-md;
-  cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
-
-  &:hover {
-    background-color: rgba(255, 255, 255, 0.08);
-    color: #fff;
-  }
-}
-
-.rsvp-player__speed-controls {
-  display: flex;
-  gap: v.$space-sm;
-  align-items: center;
-  justify-content: center;
-}
-
-.rsvp-player__speed-controls button {
-  padding: v.$space-md v.$space-lg;
-  font-size: 1.25rem;
-  font-weight: 600;
-  min-width: 48px;
-  background-color: v.$color-border-input;
-  color: #fff;
-  border: none;
-  border-radius: v.$radius-md;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-
-  &:hover:not(:disabled) {
-    background-color: #777;
-  }
-
-  &:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-}
-
-.rsvp-player__speed-value {
-  font-size: v.$font-size-label;
-  font-variant-numeric: tabular-nums;
-  color: v.$color-text-muted;
-  min-width: 6ch;
-  text-align: center;
 }

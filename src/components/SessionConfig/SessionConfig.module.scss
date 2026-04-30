@@ -1,174 +1,164 @@
 @use "../../styles/tokens" as v;
+@use "../../styles/config-forms" as forms;
 
 .session-config {
-    display: grid;
-    gap: v.$space-md;
-    padding: v.$space-md;
-    border: 1px solid v.$color-border-input;
-    border-radius: v.$radius-md;
-    background-color: rgba(255, 255, 255, 0.02);
+  display: grid;
+  gap: v.$space-md;
+  padding: v.$space-md;
+  border: 1px solid v.$color-border-input;
+  border-radius: v.$radius-md;
+  background-color: rgba(255, 255, 255, 0.02);
 }
 
 .session-config__section {
-    display: grid;
-    gap: v.$space-2xs;
+  display: grid;
+  gap: v.$space-2xs;
 }
 
 .session-config__label {
-    margin: 0;
-    font-weight: 600;
-    font-size: v.$font-size-label;
+  @include forms.label;
 }
 
 /* Starting segment row */
 .session-config__segment-controls {
-    display: flex;
-    align-items: center;
-    gap: v.$space-sm;
+  display: flex;
+  align-items: center;
+  gap: v.$space-sm;
 }
 
 .session-config__segment-input {
-    width: 100px;
-    padding: v.$space-xs v.$space-sm;
-    border: 1px solid v.$color-border-input;
-    border-radius: 4px;
-    font-family: inherit;
-    font-size: 1rem;
-    text-align: center;
-    -moz-appearance: textfield;
+  width: 100px;
+  padding: v.$space-xs v.$space-sm;
+  border: 1px solid v.$color-border-input;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+  text-align: center;
+  -moz-appearance: textfield;
 
-    &::-webkit-inner-spin-button,
-    &::-webkit-outer-spin-button {
-        -webkit-appearance: none;
-        margin: 0;
-    }
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
 }
 
 .session-config__segment-total {
-    font-size: 0.85rem;
-    opacity: 0.7;
+  font-size: 0.85rem;
+  opacity: 0.7;
 }
 
 /* Speed controls row */
 .session-config__speed-controls {
-    display: flex;
-    align-items: center;
-    gap: v.$space-sm;
+  display: flex;
+  align-items: center;
+  gap: v.$space-sm;
 }
 
 .session-config__speed-button {
-    background: none;
-    border: 1px solid v.$color-border-input;
-    border-radius: 4px;
-    cursor: pointer;
-    padding: v.$space-xs v.$space-sm;
-    font-size: 1rem;
-    color: #fff;
-    line-height: 1.2;
-    transition:
-        background-color 0.15s ease,
-        border-color 0.15s ease;
+  background: none;
+  border: 1px solid v.$color-border-input;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: v.$space-xs v.$space-sm;
+  font-size: 1rem;
+  color: #fff;
+  line-height: 1.2;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 
-    &:hover:not(:disabled) {
-        background-color: rgba(255, 255, 255, 0.08);
-        border-color: v.$color-text-muted;
-    }
+  &:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: v.$color-text-muted;
+  }
 
-    &:disabled {
-        opacity: 0.3;
-        cursor: not-allowed;
-    }
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
 }
 
 .session-config__speed-input-group {
-    display: flex;
-    align-items: center;
-    gap: v.$space-2xs;
+  display: flex;
+  align-items: center;
+  gap: v.$space-2xs;
 }
 
 .session-config__speed-input {
-    width: 80px;
-    padding: v.$space-xs v.$space-sm;
-    border: 1px solid v.$color-border-input;
-    border-radius: 4px;
-    font-family: inherit;
-    font-size: 1rem;
-    text-align: center;
-    -moz-appearance: textfield;
+  width: 80px;
+  padding: v.$space-xs v.$space-sm;
+  border: 1px solid v.$color-border-input;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+  text-align: center;
+  -moz-appearance: textfield;
 
-    &::-webkit-inner-spin-button,
-    &::-webkit-outer-spin-button {
-        -webkit-appearance: none;
-        margin: 0;
-    }
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
 }
 
 .session-config__speed-unit {
-    font-size: 0.85rem;
-    opacity: 0.7;
+  font-size: 0.85rem;
+  opacity: 0.7;
 }
 
 .session-config__hint {
-    margin: 0;
-    font-size: v.$font-size-helper;
-    opacity: 0.6;
+  margin: 0;
+  font-size: v.$font-size-helper;
+  opacity: 0.6;
 }
 
 /* Advanced collapsible */
 .session-config__advanced {
-    border: 1px solid v.$color-border-input;
-    border-radius: v.$radius-md;
-    overflow: hidden;
+  border: 1px solid v.$color-border-input;
+  border-radius: v.$radius-md;
+  overflow: hidden;
 }
 
 .session-config__advanced-summary {
-    padding: v.$space-sm v.$space-md;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: v.$font-size-label;
-    user-select: none;
-    transition: background-color 0.15s ease;
+  padding: v.$space-sm v.$space-md;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: v.$font-size-label;
+  user-select: none;
+  transition: background-color 0.15s ease;
 
-    &:hover {
-        background-color: rgba(255, 255, 255, 0.04);
-    }
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+  }
 }
 
 .session-config__advanced-body {
-    display: grid;
-    gap: v.$space-md;
-    padding: 0 v.$space-md v.$space-md;
+  @include forms.advanced-body;
 }
 
 .session-config__field {
-    display: grid;
-    gap: v.$space-2xs;
+  @include forms.field;
 }
 
 .session-config__field-description {
-    margin: 0;
-    font-size: v.$font-size-helper;
-    opacity: 0.7;
-    line-height: 1.5;
+  @include forms.field-description;
 }
 
 .session-config__field-value {
-    margin: 0;
-    font-size: v.$font-size-helper;
-    font-weight: 600;
-    color: v.$color-text-muted;
+  @include forms.field-value;
 }
 
 /* Prompt textarea */
 .session-config__textarea {
-    width: 100%;
-    padding: v.$space-sm;
-    border: 1px solid v.$color-border-input;
-    border-radius: 4px;
-    font-family: inherit;
-    font-size: 0.85rem;
-    line-height: 1.5;
-    resize: vertical;
-    min-height: 60px;
-    box-sizing: border-box;
+  width: 100%;
+  padding: v.$space-sm;
+  border: 1px solid v.$color-border-input;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  resize: vertical;
+  min-height: 60px;
+  box-sizing: border-box;
 }
