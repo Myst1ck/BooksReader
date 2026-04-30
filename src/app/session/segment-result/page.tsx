@@ -14,7 +14,7 @@ import { useDownloadAllCsv } from "@/hooks/useDownloadAllCsv";
 import styles from "./page.module.scss";
 
 export default function SegmentResultRoutePage() {
-  const { navigate, redirect } = useSessionRouter();
+  const { redirect } = useSessionRouter();
   const { session } = useSessionData();
   const { continueToNextSegment } = useSegmentNavigation();
   const { exportSession } = useSessionExport();
@@ -25,6 +25,7 @@ export default function SegmentResultRoutePage() {
     if (!session || session.results.length === 0) {
       return null;
     }
+
     return session.results[session.results.length - 1];
   }, [session]);
 
@@ -40,6 +41,14 @@ export default function SegmentResultRoutePage() {
       `segment-${latestResult.segmentIndex + 1}-questions.csv`,
     );
   }, [latestResult]);
+
+  const handleNavigation = useCallback(
+    (sessionFlowRoute: SessionFlowRoute) => {
+      resetQuizState();
+      redirect(sessionFlowRoute);
+    },
+    [redirect, resetQuizState],
+  );
 
   useEffect(() => {
     if (!session) {
@@ -70,19 +79,12 @@ export default function SegmentResultRoutePage() {
             type="button"
             onClick={() => {
               const nextView = continueToNextSegment();
-              if (nextView === SessionFlowRoute.Finished) {
-                resetQuizState();
-                navigate(SessionFlowRoute.Finished);
-                return;
-              }
 
-              if (nextView === SessionFlowRoute.Reading) {
-                resetQuizState();
-                navigate(SessionFlowRoute.Reading);
-                return;
+              if (nextView) {
+                handleNavigation(nextView);
+              } else {
+                redirect(SessionFlowRoute.Setup);
               }
-
-              redirect(SessionFlowRoute.Setup);
             }}
           >
             Continue
@@ -90,8 +92,7 @@ export default function SegmentResultRoutePage() {
           <button
             type="button"
             onClick={() => {
-              resetQuizState();
-              navigate(SessionFlowRoute.Reading);
+              handleNavigation(SessionFlowRoute.Reading);
             }}
           >
             Retry this segment
@@ -121,8 +122,7 @@ export default function SegmentResultRoutePage() {
           <button
             type="button"
             onClick={() => {
-              resetQuizState();
-              navigate(SessionFlowRoute.Finished);
+              handleNavigation(SessionFlowRoute.Finished);
             }}
           >
             Finish

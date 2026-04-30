@@ -9,6 +9,8 @@ import { SessionFlowRoute } from "@/types/session-flow";
 import type { IReadingSession } from "@/types/sessions";
 
 import styles from "./page.module.scss";
+import { useCallback } from "react";
+import { StartSessionPayload } from "@/types/session-state";
 
 export default function SetupRoutePage() {
   const { navigate } = useSessionRouter();
@@ -22,14 +24,19 @@ export default function SetupRoutePage() {
     navigate(SessionFlowRoute.SegmentsEditor);
   };
 
+  const handleStartSession = useCallback(
+    async (payload: StartSessionPayload) => {
+      await startSession(payload);
+      resetQuizState();
+      navigate(SessionFlowRoute.SegmentsEditor);
+    },
+    [navigate, resetQuizState, startSession],
+  );
+
   return (
     <section className={styles["setup-page"]}>
       <UserInputForm
-        onStartAction={async (payload) => {
-          await startSession(payload);
-          resetQuizState();
-          navigate(SessionFlowRoute.SegmentsEditor);
-        }}
+        onStartAction={handleStartSession}
         onRestoreSessionAction={handleRestoreSession}
       />
     </section>

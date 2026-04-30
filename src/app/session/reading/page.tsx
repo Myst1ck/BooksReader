@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { RSVPPlayer } from "@/components/RSVPPlayer/RSVPPlayer";
 import { useSessionQuiz } from "@/hooks/useSessionQuiz";
@@ -19,17 +19,14 @@ export default function ReadingRoutePage() {
   const { exportSession } = useSessionExport();
   const { questions, isLoadingQuestions, requestQuestions } = useSessionQuiz();
   const [readingCompleted, setReadingCompleted] = useState(false);
-  const questionsRef = useRef(questions);
-  const isLoadingRef = useRef(isLoadingQuestions);
 
-  // Keep refs in sync with latest state values
-  useEffect(() => {
-    questionsRef.current = questions;
-  }, [questions]);
-
-  useEffect(() => {
-    isLoadingRef.current = isLoadingQuestions;
-  }, [isLoadingQuestions]);
+  const handleNavigation = useCallback(() => {
+    if (questions.length > 0) {
+      navigate(SessionFlowRoute.Quiz);
+    } else {
+      navigate(SessionFlowRoute.SegmentResult);
+    }
+  }, [navigate, questions.length]);
 
   // Redirect to setup if there's no session or segment
   useEffect(() => {
@@ -47,34 +44,21 @@ export default function ReadingRoutePage() {
 
   // Navigate once reading is done AND questions are resolved
   useEffect(() => {
-    if (!readingCompleted) {
+    if (!readingCompleted || isLoadingQuestions) {
       return;
     }
 
-    if (isLoadingQuestions) {
-      // Questions still loading — wait for them
-      return;
-    }
+    handleNavigation();
+  }, [isLoadingQuestions, readingCompleted, handleNavigation]);
 
-    if (questions.length > 0) {
-      navigate(SessionFlowRoute.Quiz);
-    } else {
-      navigate(SessionFlowRoute.SegmentResult);
-    }
-  }, [isLoadingQuestions, questions.length, readingCompleted, navigate]);
-
-  const handleReadingComplete = () => {
+  const handleReadingComplete = useCallback(() => {
     setReadingCompleted(true);
 
     // Read latest values from refs to avoid stale closure
-    if (!isLoadingRef.current) {
-      if (questionsRef.current.length > 0) {
-        navigate(SessionFlowRoute.Quiz);
-      } else {
-        navigate(SessionFlowRoute.SegmentResult);
-      }
+    if (!isLoadingQuestions) {
+      handleNavigation();
     }
-  };
+  }, [isLoadingQuestions, handleNavigation]);
 
   if (!session || !currentSegment) {
     return null;

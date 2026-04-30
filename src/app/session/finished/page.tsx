@@ -10,7 +10,6 @@ import { useSessionRouter } from "@/hooks/useSessionRouter";
 import { useSessionExport } from "@/hooks/useSessionExport";
 import { useDownloadAllCsv } from "@/hooks/useDownloadAllCsv";
 import { SessionFlowRoute } from "@/types/session-flow";
-import { questionsToCsv, downloadCsv } from "@/lib/export/csv";
 
 export default function FinishedRoutePage() {
   const { navigate, redirect } = useSessionRouter();
@@ -18,7 +17,7 @@ export default function FinishedRoutePage() {
   const { resetSession } = useSessionStart();
   const { exportSession } = useSessionExport();
   const { resetQuizState } = useSessionQuiz();
-  const { downloadAllCsv, hasResults } = useDownloadAllCsv();
+  const { downloadAllCsv } = useDownloadAllCsv();
 
   useEffect(() => {
     if (!session) {
@@ -36,26 +35,11 @@ export default function FinishedRoutePage() {
     navigate(SessionFlowRoute.Setup);
   }, [resetSession, resetQuizState, navigate]);
 
-  const handleDownloadCsv = useCallback(() => {
-    if (!session) return;
-    const allQuestions = session.results.flatMap((r) => r.questions);
-    const csv = questionsToCsv(allQuestions);
-    downloadCsv(csv, "session-questions.csv");
-  }, [session]);
-
-  const handleDownloadAllCsv = useCallback(() => {
-    downloadAllCsv();
-  }, [downloadAllCsv]);
-
   const handleFinish = useCallback(() => {
     resetSession();
     resetQuizState();
     navigate(SessionFlowRoute.Setup);
   }, [resetSession, resetQuizState, navigate]);
-
-  const handleSaveSession = useCallback(() => {
-    exportSession();
-  }, [exportSession]);
 
   if (!session) {
     return null;
@@ -66,10 +50,9 @@ export default function FinishedRoutePage() {
       session={session}
       onContinueAction={handleContinue}
       onRetryAction={handleRetry}
-      onDownloadCsvAction={handleDownloadCsv}
-      onDownloadAllCsvAction={handleDownloadAllCsv}
+      onDownloadAllCsvAction={downloadAllCsv}
       onFinishAction={handleFinish}
-      onSaveSessionAction={handleSaveSession}
+      onSaveSessionAction={exportSession}
     />
   );
 }

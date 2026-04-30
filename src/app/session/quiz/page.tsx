@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useCallback } from "react";
 
 import { ComprehensionQuiz } from "@/components/ComprehensionQuiz/ComprehensionQuiz";
 import { useSessionQuiz } from "@/hooks/useSessionQuiz";
@@ -16,6 +16,20 @@ export default function QuizRoutePage() {
   const { session } = useSessionData();
   const { exportSession } = useSessionExport();
   const { questions, submitAnswers } = useSessionQuiz();
+
+  const handleSubmit = useCallback(
+    (answers: number[]) => {
+      const didSubmit = submitAnswers(answers);
+
+      if (!didSubmit) {
+        redirect(SessionFlowRoute.Reading);
+        return;
+      }
+
+      navigate(SessionFlowRoute.SegmentResult);
+    },
+    [submitAnswers, redirect, navigate],
+  );
 
   useEffect(() => {
     if (!session) {
@@ -43,17 +57,7 @@ export default function QuizRoutePage() {
           Save session
         </button>
       </div>
-      <ComprehensionQuiz
-        questions={questions}
-        onSubmitAction={(answers) => {
-          const didSubmit = submitAnswers(answers);
-          if (!didSubmit) {
-            redirect(SessionFlowRoute.Reading);
-            return;
-          }
-          navigate(SessionFlowRoute.SegmentResult);
-        }}
-      />
+      <ComprehensionQuiz questions={questions} onSubmitAction={handleSubmit} />
     </section>
   );
 }
